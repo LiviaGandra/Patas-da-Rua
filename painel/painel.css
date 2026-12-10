@@ -1,0 +1,83 @@
+.filtro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    margin: 16px 0;
+}
+
+.filtro .campo {
+    margin-bottom: 0;
+    min-width: 180px;
+}
+
+.conteudo > p {
+    margin-bottom: 16px;
+}
+
+.conteudo h3 {
+    margin: 24px 0 10px;
+}
+
+.meta-card h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.botao-acao {
+    display: inline-block;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 14px;
+    color: #174A8B;
+    background-color: white;
+    border: 1px solid #174A8B;
+    border-radius: 18px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botao-acao:hover {
+    background-color: #EAF2FA;
+}
+
+nav a[aria-current="page"] {
+    background-color: #F6E8E3;
+}
+
+dialog {
+    width: min(520px, 92vw);
+    max-height: 92vh;
+    margin: auto;
+    padding: 28px;
+    color: #0B3266;
+    border: none;
+    border-radius: 18px;
+}
+
+.conteudo dialog h2 {
+    margin: 0 0 18px;
+}
+
+dialog::backdrop {
+    background-color: rgba(11, 50, 102, 0.5);
+}
+
+.cancelada td {
+    color: #5f6f7d;
+    background-color: #F5F5F5;
+}
+
+.logo {
+    text-decoration: none;
+}
+
+td .acoes {
+    flex-wrap: nowrap;
+}
