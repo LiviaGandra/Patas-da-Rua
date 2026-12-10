@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha conta | Patas da Rua</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ajustes.css">
+</head>
+
+<body>
+
+<header>
+
+        <div class="logo">
+            🐾 Patas da Rua
+        </div>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="animais.html">Animais</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="index.html#como-ajudar">Como ajudar</a>
+            <a href="transparencia.html">Transparência</a>
+        </nav>
+
+        <button id="sair" type="button" class="botao-login">Sair</button>
+
+    </header>
+
+<main class="conteudo conta-doador">
+
+    <h1>Minha conta</h1>
+    <p id="aviso" class="mensagem-erro" role="alert"></p>
+    <p>Olá, <strong id="nome-doador">...</strong>! Obrigado por ajudar os animais da Patas da Rua.</p>
+    <p>Total doado: <strong id="total-doado">...</strong></p>
+    <p class="texto-ajuda">
+        Doações feitas pelo botão <a href="doar.html">Quero doar</a> com você logado aparecem aqui
+        automaticamente. Se doar de outro jeito, avise a ONG pelo contato abaixo e informe o e-mail da sua conta.
+    </p>
+
+    <h2>Minhas doações</h2>
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Data</th>
+                    <th scope="col">Valor</th>
+                    <th scope="col">Forma</th>
+                    <th scope="col">Situação</th>
+                </tr>
+            </thead>
+            <tbody id="doacoes"><tr><td colspan="4">Carregando...</td></tr></tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer>
+
+    <div class="footer-conteudo">
+
+        <div class="footer-sobre">
+            <h2>🐾 Patas da Rua</h2>
+            <p>
+                Resgatando, cuidando e ajudando
+                animais a encontrarem um novo lar.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Navegação</h3>
+            <a href="index.html">Início</a>
+            <a href="animais.html">Animais</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="index.html#como-ajudar">Como ajudar</a>
+        </div>
+
+        <div class="footer-contato">
+            <h3>Fale conosco</h3>
+            <p>📧 contato@patasdarua.org</p>
+            <p>📱 (33) 99999-9999</p>
+            <p>📍 Governador Valadares - MG</p>
+        </div>
+
+    </div>
+
+    <div class="footer-final">
+        <p>© 2026 Patas da Rua. Todos os direitos reservados.</p>
+    </div>
+
+</footer>
+
+<script src="js/comum.js"></script>
+<script src="js/minha-conta.js"></script>
+
+</body>
+
+</html>

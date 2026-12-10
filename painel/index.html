@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do mês | Patas da Rua</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/ajustes.css">
+    <link rel="stylesheet" href="painel.css">
+</head>
+
+<body>
+
+<header id="cabecalho"></header>
+
+<main class="conteudo">
+
+    <h1>Painel do mês</h1>
+    <p id="aviso" class="mensagem-erro" role="alert"></p>
+    <p id="pix-pendentes" class="aviso-simulacao" hidden></p>
+
+    <p><strong id="mes-atual">...</strong></p>
+
+<div class="meta-card">
+    <h2>Meta de arrecadação</h2>
+    <p class="valor-arrecadado">...</p>
+    <p class="meta-total">Carregando...</p>
+    <div class="barra-meta">
+        <div class="progresso-meta"></div>
+    </div>
+    <p class="porcentagem-meta"></p>
+    <p class="falta-meta"></p>
+    <p class="calculo-meta"></p>
+</div>
+
+    <h2>Meses anteriores</h2>
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Mês</th>
+                    <th scope="col">Animais</th>
+                    <th scope="col">Custo médio</th>
+                    <th scope="col">Meta</th>
+                    <th scope="col">Arrecadado</th>
+                    <th scope="col">Resultado</th>
+                </tr>
+            </thead>
+            <tbody id="historico"></tbody>
+        </table>
+    </div>
+
+</main>
+
+<script src="/js/comum.js"></script>
+<script src="painel.js"></script>
+<script src="index.js"></script>
+
+</body>
+
+</html>

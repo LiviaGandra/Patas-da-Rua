@@ -1,0 +1,278 @@
+/* Complementos ao style.css: partes novas, contraste (RNF07) e telas pequenas (RNF02) */
+
+/* Cards de animais */
+
+.animais-lista {
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.animal-sem-foto {
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #EAF2FA;
+    font-size: 90px;
+}
+
+.falta-meta,
+.calculo-meta {
+    color: #5f6f7d;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* Tabelas, formulários e avisos */
+
+.conteudo {
+    padding: 60px 8%;
+}
+
+.conteudo h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.conteudo h2 {
+    margin: 40px 0 16px;
+}
+
+.tabela-rolagem {
+    overflow-x: auto;
+    background-color: white;
+    border-radius: 14px;
+    border: 1px solid #F0E7DE;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #F0E7DE;
+}
+
+th {
+    background-color: #EAF2FA;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 11px 12px;
+    font: inherit;
+    color: #0B3266;
+    background-color: white;
+    border: 1px solid #6B7C93;
+    border-radius: 10px;
+}
+
+.mensagem-erro {
+    color: #A3261B;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.mensagem-erro:empty {
+    display: none;
+}
+
+.caixa-login {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(11, 50, 102, 0.12);
+}
+
+.caixa-login h1 {
+    margin-bottom: 20px;
+}
+
+button.botao-doar,
+button.botao-login {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Contraste mínimo de 4,5:1 para textos pequenos */
+
+.botao-login,
+.botao-principal,
+.botao-doar,
+.botao-sobre {
+    background-color: #AD563C;
+}
+
+.botao-login:hover,
+.botao-principal:hover,
+.botao-doar:hover,
+.botao-sobre:hover {
+    background-color: #8F4530;
+}
+
+nav a:hover,
+.meta-texto span,
+.sobre-destaque-texto span,
+.historia-texto span,
+.funciona-titulo span,
+.valores-titulo span,
+.equipe-texto > span,
+.etapa-numero,
+.etapa-link,
+.detalhe-etiqueta,
+.equipe-etiqueta {
+    color: #9C4A32;
+}
+
+.numero-card h3 {
+    color: #F4B9A4;
+}
+
+.footer-links a:hover {
+    color: #F4B9A4;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #174A8B;
+    outline-offset: 2px;
+}
+
+footer a:focus-visible {
+    outline-color: white;
+}
+
+/* Telas menores */
+
+@media (max-width: 1000px) {
+    header {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px 5%;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .sobre-destaque,
+    .equipe-ong {
+        grid-template-columns: 1fr;
+    }
+
+    .etapas-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .meta-doacao {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .meta-card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .banner-topo {
+        width: 100%;
+    }
+
+    .hero-text h1,
+    .sobre-destaque-texto h1,
+    .titulo-animais h1,
+    .conteudo h1 {
+        font-size: 32px;
+    }
+
+    .meta-texto h2,
+    .titulo-numeros h2,
+    .historia-texto h2,
+    .funciona-titulo h2,
+    .valores-titulo h2,
+    .equipe-texto h2 {
+        font-size: 28px;
+    }
+
+    .hero-botoes,
+    .footer-conteudo {
+        flex-wrap: wrap;
+    }
+
+    .historia-cards,
+    .etapas-lista,
+    .valores-cards,
+    .equipe-interacoes {
+        grid-template-columns: 1fr;
+    }
+
+    .caixa-login {
+        margin: 30px 5%;
+        padding: 25px;
+    }
+}
+
+.conta-doador > p {
+    margin-bottom: 10px;
+}
+
+.texto-ajuda {
+    margin: 12px 0 18px;
+    color: #5f6f7d;
+    font-size: 15px;
+}
+
+.texto-ajuda a {
+    color: #174A8B;
+    font-weight: bold;
+}
+
+.aviso-simulacao {
+    padding: 10px 14px;
+    color: #0B3266;
+    background-color: #EAF2FA;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.mensagem-sucesso {
+    color: #1E6B34;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+[hidden] {
+    display: none !important;
+}

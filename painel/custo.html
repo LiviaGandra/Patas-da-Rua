@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custo médio por animal | Patas da Rua</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/ajustes.css">
+    <link rel="stylesheet" href="painel.css">
+</head>
+
+<body>
+
+<header id="cabecalho"></header>
+
+<main class="conteudo">
+
+    <h1>Custo médio por animal</h1>
+    <p id="aviso" class="mensagem-erro" role="alert"></p>
+
+    <form id="form-custo" class="filtro">
+        <div class="campo">
+            <label for="valor">Novo custo médio mensal (R$)</label>
+            <input id="valor" name="valor" type="number" min="0.01" step="0.01" required>
+        </div>
+        <button class="botao-doar">Definir</button>
+    </form>
+    <p>O novo valor vale para o mês atual e os seguintes. Meses encerrados não mudam.</p>
+
+    <h2>Histórico de alterações</h2>
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Definido em</th>
+                    <th scope="col">Valor</th>
+                    <th scope="col">Por</th>
+                </tr>
+            </thead>
+            <tbody id="lista"></tbody>
+        </table>
+    </div>
+
+</main>
+
+<script src="/js/comum.js"></script>
+<script src="painel.js"></script>
+<script src="custo.js"></script>
+
+</body>
+
+</html>

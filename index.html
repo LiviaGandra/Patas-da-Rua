@@ -8,6 +8,7 @@
     <title>Patas da Rua</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ajustes.css">
 </head>
 
 <body>
@@ -19,13 +20,14 @@
         </div>
 
         <nav>
-            <a href="#">Início</a>
+            <a href="index.html">Início</a>
             <a href="animais.html">Animais</a>
             <a href="sobre.html">Sobre nós</a>
-            <a href="#">Como ajudar</a>
+            <a href="#como-ajudar">Como ajudar</a>
+            <a href="transparencia.html">Transparência</a>
         </nav>
 
-        <a href="#" class="botao-login">Entrar</a>
+        <a href="login.html" class="botao-login">Entrar</a>
 
     </header>
 
@@ -51,11 +53,11 @@
         </p>
 
         <div class="hero-botoes">
-            <a href="#" class="botao-principal">
+            <a href="animais.html" class="botao-principal">
                 Quero adotar
             </a>
 
-            <a href="#" class="botao-secundario">
+            <a href="#como-ajudar" class="botao-secundario">
                 Quero ajudar
             </a>
         </div>
@@ -77,12 +79,12 @@
     <div class="numeros-lista">
 
         <div class="numero-card">
-            <h3 data-valor="300">+300</h3>
+            <h3 data-valor="300" data-prefixo="+">+300</h3>
             <p>Animais atendidos</p>
         </div>
 
         <div class="numero-card">
-            <h3 data-valor="25">25</h3>
+            <h3 id="animais-abrigados">...</h3>
             <p>Animais atualmente acolhidos</p>
         </div>
 
@@ -92,7 +94,7 @@
         </div>
 
         <div class="numero-card">
-            <h3 data-valor="4">4 anos</h3>
+            <h3 data-valor="4" data-sufixo=" anos">4 anos</h3>
             <p>De atuação</p>
         </div>
 
@@ -100,7 +102,7 @@
 
 </section>
 
-<section class="meta-doacao">
+<section class="meta-doacao" id="como-ajudar">
 
     <div class="meta-texto">
 
@@ -114,7 +116,7 @@
             uma nova chance.
         </p>
 
-        <a href="#" class="botao-doar">
+        <a href="doar.html" class="botao-doar">
             Quero doar
         </a>
 
@@ -124,24 +126,22 @@
 
         <h3>Meta de arrecadação</h3>
 
-        <p class="valor-arrecadado" data-arrecadado="4000">
-    R$ 4.000
-</p>
+        <p class="valor-arrecadado">...</p>
 
-<p class="meta-total" data-meta="5000">
-    de R$ 5.000
-</p>
+<p class="meta-total">Carregando...</p>
 
         <div class="barra-meta">
             <div class="progresso-meta"></div>
         </div>
 
         <p class="porcentagem-meta"></p>
+        <p class="falta-meta"></p>
 
     </div>
 
 </section>
 
+<script src="js/comum.js"></script>
 <script src="js/script.js"></script>
 
 <footer>
@@ -162,11 +162,11 @@
 
             <a href="index.html">Início</a>
             <a href="animais.html">Animais</a>
-            <a href="#">Sobre nós</a>
-            <a href="#">Como ajudar</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="#como-ajudar">Como ajudar</a>
         </div>
 
-        <div class="footer-contato">
+        <div class="footer-contato" id="contato">
             <h3>Fale conosco</h3>
 
             <p>📧 contato@patasdarua.org</p>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quero doar | Patas da Rua</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ajustes.css">
+</head>
+
+<body>
+
+<header>
+
+        <div class="logo">
+            🐾 Patas da Rua
+        </div>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="animais.html">Animais</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="index.html#como-ajudar">Como ajudar</a>
+            <a href="transparencia.html">Transparência</a>
+        </nav>
+
+        <a href="login.html" class="botao-login">Entrar</a>
+
+    </header>
+
+<main class="caixa-login">
+
+    <h1>Quero doar</h1>
+    <p class="aviso-simulacao">Pix de demonstração: nenhum valor é cobrado de verdade.</p>
+    <p class="texto-ajuda">
+        Informe o valor e envie o Pix. A equipe da ONG confere o recebimento e,
+        depois de aprovado, o valor entra na meta do mês.
+    </p>
+
+    <form id="form-pix">
+        <div class="campo">
+            <label for="valor">Valor (R$)</label>
+            <input id="valor" name="valor" type="number" min="0.01" max="1000000" step="0.01" required>
+        </div>
+        <div class="campo" id="campo-nome">
+            <label for="nome">Seu nome (opcional, deixe em branco para doar como anônimo)</label>
+            <input id="nome" name="doador_nome" maxlength="120" autocomplete="name">
+        </div>
+        <p id="mensagem" class="mensagem-erro" role="alert"></p>
+        <button type="submit" class="botao-doar">Enviar Pix</button>
+    </form>
+
+    <div id="enviado" hidden>
+        <p class="mensagem-sucesso" role="status">Pix enviado! Obrigado pela ajuda.</p>
+        <p class="texto-ajuda" id="detalhe-envio"></p>
+        <p><button id="outro" type="button" class="botao-doar">Fazer outra doação</button></p>
+    </div>
+
+    <p class="texto-ajuda" id="convite-conta">
+        Quer acompanhar suas doações? <a href="cadastro.html">Crie sua conta de doador</a>
+    </p>
+
+</main>
+
+<script src="js/comum.js"></script>
+<script src="js/doar.js"></script>
+
+</body>
+
+</html>
