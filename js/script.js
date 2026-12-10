@@ -1,6 +1,6 @@
-const numeros = document.querySelectorAll(".numero-card h3");
-
 const animarNumeros = () => {
+
+    const numeros = document.querySelectorAll(".numero-card h3[data-valor]");
 
     numeros.forEach(numero => {
 
@@ -16,13 +16,8 @@ const animarNumeros = () => {
                 clearInterval(intervalo);
             }
 
-            if (valorFinal === 300) {
-                numero.textContent = "+" + valorAtual;
-            } else if (valorFinal === 4) {
-                numero.textContent = valorAtual + " anos";
-            } else {
-                numero.textContent = valorAtual;
-            }
+            numero.textContent =
+                (numero.dataset.prefixo || "") + valorAtual + (numero.dataset.sufixo || "");
 
         }, 30);
 
@@ -43,28 +38,20 @@ const observador = new IntersectionObserver((entradas) => {
 });
 
 
+// os números e a meta vêm do banco (funções em comum.js)
 if (secaoNumeros) {
-    observador.observe(secaoNumeros);
-}
 
+    const metaCard = document.querySelector(".meta-card");
 
-const valorArrecadado = document.querySelector(".valor-arrecadado");
-const valorMeta = document.querySelector(".meta-total");
-
-if (valorArrecadado && valorMeta) {
-
-    const barraProgresso = document.querySelector(".progresso-meta");
-    const porcentagem = document.querySelector(".porcentagem-meta");
-
-    const arrecadado = Number(valorArrecadado.dataset.arrecadado);
-    const meta = Number(valorMeta.dataset.meta);
-
-    const percentual = (arrecadado / meta) * 100;
-
-    porcentagem.textContent =
-        Math.round(percentual) + "% da meta alcançada";
-
-    barraProgresso.style.width = percentual + "%";
+    buscarJson("/api/publico/painel")
+        .then((painel) => {
+            document.querySelector("#animais-abrigados").dataset.valor = painel.animais;
+            preencherPainel(metaCard, painel);
+        })
+        .catch(() => {
+            metaCard.querySelector(".meta-total").textContent = "Meta indisponível no momento.";
+        })
+        .finally(() => observador.observe(secaoNumeros));
 }
 
 

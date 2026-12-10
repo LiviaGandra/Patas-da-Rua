@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transparência | Patas da Rua</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ajustes.css">
+</head>
+
+<body>
+
+<header>
+
+        <div class="logo">
+            🐾 Patas da Rua
+        </div>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="animais.html">Animais</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="index.html#como-ajudar">Como ajudar</a>
+            <a href="transparencia.html">Transparência</a>
+        </nav>
+
+        <a href="login.html" class="botao-login">Entrar</a>
+
+    </header>
+
+<main class="conteudo">
+
+    <h1>Transparência</h1>
+    <p>Acompanhe a arrecadação de <strong id="mes-atual">...</strong> e dos meses anteriores.</p>
+    <p>Animais abrigados hoje: <strong id="total-animais">...</strong></p>
+    <p id="aviso" class="mensagem-erro" role="status"></p>
+
+<div class="meta-card">
+    <h2>Meta de arrecadação</h2>
+    <p class="valor-arrecadado">...</p>
+    <p class="meta-total">Carregando...</p>
+    <div class="barra-meta">
+        <div class="progresso-meta"></div>
+    </div>
+    <p class="porcentagem-meta"></p>
+    <p class="falta-meta"></p>
+    <p class="calculo-meta"></p>
+</div>
+
+    <h2>Meses anteriores</h2>
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Mês</th>
+                    <th scope="col">Meta</th>
+                    <th scope="col">Arrecadado</th>
+                    <th scope="col">Resultado</th>
+                </tr>
+            </thead>
+            <tbody id="historico"><tr><td colspan="4">Carregando...</td></tr></tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer>
+
+    <div class="footer-conteudo">
+
+        <div class="footer-sobre">
+            <h2>🐾 Patas da Rua</h2>
+            <p>
+                Resgatando, cuidando e ajudando
+                animais a encontrarem um novo lar.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Navegação</h3>
+            <a href="index.html">Início</a>
+            <a href="animais.html">Animais</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="index.html#como-ajudar">Como ajudar</a>
+        </div>
+
+        <div class="footer-contato">
+            <h3>Fale conosco</h3>
+            <p>📧 contato@patasdarua.org</p>
+            <p>📱 (33) 99999-9999</p>
+            <p>📍 Governador Valadares - MG</p>
+        </div>
+
+    </div>
+
+    <div class="footer-final">
+        <p>© 2026 Patas da Rua. Todos os direitos reservados.</p>
+    </div>
+
+</footer>
+
+<script src="js/comum.js"></script>
+<script src="js/transparencia.js"></script>
+
+</body>
+
+</html>

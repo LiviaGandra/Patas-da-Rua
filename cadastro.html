@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta | Patas da Rua</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ajustes.css">
+</head>
+
+<body>
+
+<header>
+
+        <div class="logo">
+            🐾 Patas da Rua
+        </div>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="animais.html">Animais</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="index.html#como-ajudar">Como ajudar</a>
+            <a href="transparencia.html">Transparência</a>
+        </nav>
+
+        <a href="login.html" class="botao-login">Entrar</a>
+
+    </header>
+
+<main class="caixa-login">
+
+    <h1>Criar conta de doador</h1>
+    <p class="texto-ajuda">
+        A conta é opcional. Com ela você acompanha as doações que fez para a ONG.
+        Usamos seu nome e e-mail só para isso.
+    </p>
+
+    <form id="form-cadastro" data-api="/api/cadastro">
+        <div class="campo">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" maxlength="120" autocomplete="name" required>
+        </div>
+        <div class="campo">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" maxlength="160" autocomplete="email" required>
+        </div>
+        <div class="campo">
+            <label for="senha">Senha (mínimo 8 caracteres)</label>
+            <input id="senha" name="senha" type="password" minlength="8" autocomplete="new-password" required>
+        </div>
+        <div class="campo">
+            <label for="confirmar">Repita a senha</label>
+            <input id="confirmar" type="password" minlength="8" autocomplete="new-password" required>
+        </div>
+        <p id="mensagem" class="mensagem-erro" role="alert"></p>
+        <button type="submit" class="botao-doar">Criar conta</button>
+    </form>
+
+    <p class="texto-ajuda">Já tem conta? <a href="login.html">Entrar</a></p>
+
+</main>
+
+<script src="js/comum.js"></script>
+<script src="js/login.js"></script>
+
+</body>
+
+</html>

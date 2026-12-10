@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doações | Patas da Rua</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/ajustes.css">
+    <link rel="stylesheet" href="painel.css">
+</head>
+
+<body>
+
+<header id="cabecalho"></header>
+
+<main class="conteudo">
+
+    <h1>Doações</h1>
+    <p id="aviso" class="mensagem-erro" role="alert"></p>
+
+    <h2>Pix aguardando aprovação</h2>
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Enviado em</th>
+                    <th scope="col">Valor</th>
+                    <th scope="col">Doador</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+            <tbody id="pix"></tbody>
+        </table>
+    </div>
+
+    <h2>Doações registradas</h2>
+
+    <form id="filtro" class="filtro">
+        <div class="campo">
+            <label for="f-inicio">De</label>
+            <input id="f-inicio" name="inicio" type="date">
+        </div>
+        <div class="campo">
+            <label for="f-fim">Até</label>
+            <input id="f-fim" name="fim" type="date">
+        </div>
+        <div class="campo">
+            <label for="f-forma">Forma</label>
+            <select id="f-forma" name="forma">
+                <option value="">Todas</option>
+                <option value="pix">Pix</option>
+                <option value="transferencia">Transferência</option>
+            </select>
+        </div>
+        <button class="botao-doar">Filtrar</button>
+    </form>
+    <p><button id="nova" type="button" class="botao-doar">Registrar doação</button></p>
+
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Data</th>
+                    <th scope="col">Valor</th>
+                    <th scope="col">Forma</th>
+                    <th scope="col">Doador</th>
+                    <th scope="col">Observação</th>
+                    <th scope="col">Situação</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista"></tbody>
+        </table>
+    </div>
+
+    <h2>Doações materiais</h2>
+    <p><button id="novo-material" type="button" class="botao-doar">Registrar material</button></p>
+
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Data</th>
+                    <th scope="col">Item</th>
+                    <th scope="col">Quantidade</th>
+                </tr>
+            </thead>
+            <tbody id="materiais"></tbody>
+        </table>
+    </div>
+
+    <dialog id="dialogo-doacao" aria-labelledby="titulo-doacao">
+        <form id="form-doacao">
+            <h2 id="titulo-doacao">Doação</h2>
+            <div class="campo">
+                <label for="valor">Valor (R$) *</label>
+                <input id="valor" name="valor" type="number" min="0.01" step="0.01" required>
+            </div>
+            <div class="campo">
+                <label for="data">Data de recebimento *</label>
+                <input id="data" name="data_recebimento" type="date" data-ate-hoje required>
+            </div>
+            <div class="campo">
+                <label for="forma">Forma *</label>
+                <select id="forma" name="forma" required>
+                    <option value="pix">Pix</option>
+                    <option value="transferencia">Transferência</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="doador">Nome do doador (opcional)</label>
+                <input id="doador" name="doador_nome" maxlength="120">
+            </div>
+            <div class="campo">
+                <label for="doador-conta">Conta do doador (opcional)</label>
+                <select id="doador-conta" name="doador_id">
+                    <option value="">Sem conta</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="observacao">Observação</label>
+                <textarea id="observacao" name="observacao" rows="3" maxlength="1000"></textarea>
+            </div>
+            <p class="mensagem-erro" role="alert"></p>
+            <div class="acoes">
+                <button class="botao-doar">Salvar</button>
+                <button type="button" class="botao-acao" data-fechar>Voltar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="dialogo-cancelar" aria-labelledby="titulo-cancelar">
+        <form id="form-cancelar">
+            <h2 id="titulo-cancelar">Cancelar doação</h2>
+            <div class="campo">
+                <label for="justificativa">Justificativa *</label>
+                <textarea id="justificativa" name="justificativa" rows="3" maxlength="500" required></textarea>
+            </div>
+            <p class="mensagem-erro" role="alert"></p>
+            <div class="acoes">
+                <button class="botao-doar">Cancelar doação</button>
+                <button type="button" class="botao-acao" data-fechar>Voltar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="dialogo-material" aria-labelledby="titulo-material">
+        <form id="form-material">
+            <h2 id="titulo-material">Doação material</h2>
+            <div class="campo">
+                <label for="item">Item *</label>
+                <input id="item" name="item" maxlength="120" placeholder="Ex.: Ração (kg)" required>
+            </div>
+            <div class="campo">
+                <label for="quantidade">Quantidade *</label>
+                <input id="quantidade" name="quantidade" type="number" min="0.01" step="0.01" required>
+            </div>
+            <div class="campo">
+                <label for="data-material">Data *</label>
+                <input id="data-material" name="data_recebimento" type="date" data-ate-hoje required>
+            </div>
+            <p class="mensagem-erro" role="alert"></p>
+            <div class="acoes">
+                <button class="botao-doar">Salvar</button>
+                <button type="button" class="botao-acao" data-fechar>Voltar</button>
+            </div>
+        </form>
+    </dialog>
+
+</main>
+
+    <dialog id="dialogo-recusar" aria-labelledby="titulo-recusar">
+        <form id="form-recusar">
+            <h2 id="titulo-recusar">Recusar Pix</h2>
+            <div class="campo">
+                <label for="motivo">Motivo *</label>
+                <textarea id="motivo" name="motivo" rows="3" maxlength="500" required></textarea>
+            </div>
+            <p class="mensagem-erro" role="alert"></p>
+            <div class="acoes">
+                <button class="botao-doar">Recusar Pix</button>
+                <button type="button" class="botao-acao" data-fechar>Voltar</button>
+            </div>
+        </form>
+    </dialog>
+
+<script src="/js/comum.js"></script>
+<script src="painel.js"></script>
+<script src="doacoes.js"></script>
+
+</body>
+
+</html>
