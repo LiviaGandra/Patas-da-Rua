@@ -1,0 +1,27 @@
+{
+  "name": "patas-da-rua-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API e servidor do sistema Patas da Rua",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:setup": "node scripts/criar-banco.js",
+    "db:seed": "node scripts/dados-exemplo.js",
+    "db:backup": "node scripts/backup.js",
+    "criar-admin": "node scripts/criar-admin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-pg-simple": "^10.0.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1"
+  }
+}
