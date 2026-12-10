@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios | Patas da Rua</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/ajustes.css">
+    <link rel="stylesheet" href="painel.css">
+</head>
+
+<body>
+
+<header id="cabecalho"></header>
+
+<main class="conteudo">
+
+    <h1>Relatórios</h1>
+    <p id="aviso" class="mensagem-erro" role="alert"></p>
+
+    <h2>Arrecadação mensal</h2>
+    <form id="form-mes" class="filtro">
+        <div class="campo">
+            <label for="mes">Mês</label>
+            <input id="mes" name="mes" type="month" placeholder="AAAA-MM" pattern="\d{4}-\d{2}" required>
+        </div>
+        <button class="botao-doar">Gerar</button>
+        <a id="csv" class="botao-acao" hidden>Exportar CSV</a>
+    </form>
+    <p id="resumo" role="status"></p>
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Data</th>
+                    <th scope="col">Forma</th>
+                    <th scope="col">Doador</th>
+                    <th scope="col">Observação</th>
+                    <th scope="col">Valor</th>
+                </tr>
+            </thead>
+            <tbody id="doacoes"></tbody>
+        </table>
+    </div>
+
+    <h2>Animais</h2>
+    <form id="form-animais" class="filtro">
+        <div class="campo">
+            <label for="inicio">Adotados de</label>
+            <input id="inicio" name="inicio" type="date">
+        </div>
+        <div class="campo"><label for="fim">Até</label><input id="fim" name="fim" type="date"></div>
+        <button class="botao-doar">Gerar</button>
+    </form>
+    <h3 id="t-abrigados">Abrigados</h3>
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Espécie</th>
+                    <th scope="col">Sexo</th>
+                    <th scope="col">Entrada</th>
+                </tr>
+            </thead>
+            <tbody id="abrigados"></tbody>
+        </table>
+    </div>
+    <h3 id="t-adotados">Adotados no período</h3>
+    <div class="tabela-rolagem">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Espécie</th>
+                    <th scope="col">Entrada</th>
+                    <th scope="col">Adoção</th>
+                </tr>
+            </thead>
+            <tbody id="adotados"></tbody>
+        </table>
+    </div>
+
+</main>
+
+<script src="/js/comum.js"></script>
+<script src="painel.js"></script>
+<script src="relatorios.js"></script>
+
+</body>
+
+</html>
