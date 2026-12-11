@@ -276,3 +276,13 @@ footer a:focus-visible {
 [hidden] {
     display: none !important;
 }
+
+/* telefone do rodapé abre o WhatsApp */
+.footer-contato a {
+    color: #EAF2FA;
+    text-decoration: none;
+}
+
+.footer-contato a:hover {
+    color: #F4B9A4;
+}
