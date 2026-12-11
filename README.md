@@ -1,4 +1,4 @@
-# Patas da Rua
+# Patas da Rua 🐾
 
 Site para uma ONG que resgata e cuida de animais de rua. O visitante vê os animais disponíveis para adoção,
 acompanha quanto a ONG já arrecadou no mês e pode fazer uma doação. A equipe usa um painel para cadastrar
