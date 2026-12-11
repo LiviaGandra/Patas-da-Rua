@@ -57,6 +57,23 @@ const ESPECIES = { cao: "Cachorro", gato: "Gato" };
 const SEXOS = { macho: "Macho", femea: "Fêmea" };
 const FORMAS = { pix: "Pix", transferencia: "Transferência" };
 
+// WhatsApp da ONG (DDI 55 + DDD + número, só os dígitos)
+const WHATSAPP_ONG = "5533984431212";
+
+// monta o link do WhatsApp já com a mensagem escrita
+function linkWhatsapp(mensagem) {
+    return `https://wa.me/${WHATSAPP_ONG}?text=${encodeURIComponent(mensagem)}`;
+}
+
+// links do rodapé marcados com data-whatsapp abrem a conversa com a mensagem
+function ativarLinksWhatsapp() {
+    document.querySelectorAll("a[data-whatsapp]").forEach((link) => {
+        link.href = linkWhatsapp(link.dataset.whatsapp);
+    });
+}
+
+ativarLinksWhatsapp();
+
 // nas páginas públicas, troca o botão "Entrar" se já tiver alguém logado
 function mostrarUsuarioLogado() {
     const botaoEntrar = document.querySelector("a.botao-login");
